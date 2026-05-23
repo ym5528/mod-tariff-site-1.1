@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>כלי תעריפים - משרד הביטחון</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #d7dde7;
+      --primary: #145c52;
+      --primary-dark: #0e4740;
+      --soft: #eaf4f1;
+      --warn: #fff7e6;
+      --warn-line: #edd49c;
+      --danger: #9f2d20;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .app {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 34px;
+    }
+
+    .top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-top: 9px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .pill {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid #c9e2dc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .flow div {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: 800;
+      color: #344054;
+    }
+
+    .flow span {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .form { padding: 20px; }
+    .result { padding: 20px; min-height: 560px; }
+
+    .intro {
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .group { margin-top: 16px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea, button { font: inherit; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 92, 82, .13);
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 15px;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .primary {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .primary:hover { background: var(--primary-dark); }
+    .secondary { background: #edf1f6; color: #182230; }
+
+    .empty {
+      min-height: 510px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--ink);
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .resultHead {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-dark);
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .metric.big {
+      background: #f0f8f5;
+      border-color: #c9e2dc;
+    }
+
+    .metric.big strong {
+      font-size: 34px;
+      color: var(--primary-dark);
+    }
+
+    .explain {
+      margin-top: 16px;
+      border: 1px solid var(--warn-line);
+      background: var(--warn);
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.55;
+    }
+
+    .source {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .alts { margin-top: 20px; }
+
+    .alt {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+
+    .alt small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+
+    .notice {
+      border: 1px solid #efc2b9;
+      background: #fff4f2;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 13px;
+      line-height: 1.5;
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tools button {
+      background: #eef4ff;
+      color: #173b6c;
+      padding: 10px 12px;
+    }
+
+    .criteria {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .criteria div {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .criteria div:first-child {
+      border-top: 0;
+      background: #f8fafc;
+      font-weight: 900;
+    }
+
+    @media (max-width: 900px) {
+      .top, main, .flow, .row, .metrics { grid-template-columns: 1fr; }
+      .pill { white-space: normal; }
+      .alt { grid-template-columns: 1fr; }
+      .app { width: min(100% - 22px, 1200px); padding-top: 16px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .form, .flow, .pill, .tools { display: none; }
+      .app { width: 100%; padding: 0; }
+      main { display: block; }
+      .panel { border: 0; }
+      .result { padding: 0; }
+      .top { border: 0; }
+      .lead { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <h1>כלי לקביעת תעריפים לעובדים</h1>
+        <p class="lead">אתר מוכן לעבודה: מכניסים פרטי עובד, בוחרים תחום ותפקיד, ומקבלים תעריף שעה, קוד פעילות והסבר מתוך נתוני משרד הביטחון שסופקו.</p>
+        <div class="flow">
+          <div><span>1</span>מכניסים פרטים</div>
+          <div><span>2</span>בוחרים תפקיד</div>
+          <div><span>3</span>מקבלים תעריף</div>
+        </div>
+      </div>
+      <div class="pill">עובד ישירות בדפדפן</div>
+    </header>
+
+    <main>
+      <section class="panel form">
+        <h2>פרטי העובד</h2>
+        <p class="intro">השדות החשובים הם תחום, תפקיד ושנות ניסיון. שם העובד והשכלה עוזרים לתיעוד הבדיקה.</p>
+
+        <div class="group">
+          <label for="track">סוג בדיקה</label>
+          <select id="track">
+            <option value="software">בתי תוכנה - תעריף מלא</option>
+            <option value="consultants">יועצים - סיווג לפי השכלה וניסיון</option>
+            <option value="general">התקשרויות כלליות - סיווג לפי ניסיון</option>
+          </select>
+          <div class="hint">בקבצים שחולצו יש סכומי תעריף מלאים לבתי תוכנה. ליועצים וכללי קיימים קריטריונים; סכומי התעריף עצמם לא חולצו מהטבלה הסרוקה.</div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label for="workerName">שם העובד</label>
+            <input id="workerName" placeholder="לדוגמה: ישראל ישראלי">
+          </div>
+          <div class="group">
+            <label for="years">שנות ניסיון</label>
+            <input id="years" type="number" min="0" step="0.5" value="6">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label for="education">השכלה</label>
+            <select id="education">
+              <option>לא צוין</option>
+              <option>אקדמאי</option>
+              <option>תואר שני</option>
+              <option>תואר שלישי</option>
+              <option>הנדסאי</option>
+              <option>טכנאי</option>
+            </select>
+          </div>
+          <div class="group supplierField">
+            <label for="supplierType">סוג ספק</label>
+            <select id="supplierType">
+              <option value="software">בית תוכנה</option>
+              <option value="small">בית תוכנה קטן</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group softwareField">
+          <label for="domain">תחום מקצועי</label>
+          <select id="domain"></select>
+        </div>
+
+        <div class="group softwareField">
+          <label for="occupation">תפקיד / קטגוריה</label>
+          <select id="occupation"></select>
+          <div class="hint">הרשימה מתעדכנת לפי התחום שנבחר.</div>
+        </div>
+
+        <div class="group softwareField">
+          <label for="description">תיאור חופשי של התפקיד</label>
+          <textarea id="description" placeholder="לדוגמה: פיתוח backend, עבודה עם API, בסיסי נתונים וענן"></textarea>
+          <div class="hint">אם לא בטוחים בתפקיד המדויק, כתבו כאן תיאור והכלי ינסה להתאים.</div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="calculate">חשב תעריף</button>
+          <button class="secondary" id="reset">נקה</button>
+        </div>
+      </section>
+
+      <section class="panel result" id="result">
+        <div class="empty"><strong>כאן תופיע התוצאה</strong>מלאו את פרטי העובד ולחצו על חישוב תעריף.</div>
+      </section>
+    </main>
+  </div>
+
+  <script id="tariff-data" type="application/json">{"rates": [{"domain": "ניהול", "occupation": "מנהל פרויקט", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5120", "codeSmallSoftwareHouse": "5180", "rateSoftwareHouse": 292, "rateSmallSoftwareHouse": 263, "description": "אחראי על ניהול פרוייקט תוכנה ו/או תשתיות מחשוב, ובכלל זה אחריות כוללת לתכנון, ניהול ותיאום פרויקט גדול או מספר פרויקטים, אחראי לתאום הפרוייקט בין גופי הפיתוח, היישום, התפעול, תשתיות, לרבות קשר ותקשורת בין הגופים השונים ומקיים קשר עם לקוחות/משתמשים, מגדיר יעדים תפעוליים ותכניות עבודה בתחומי פעילותו וקובע את אופן השימוש במשאבים כדי לעמוד במטרות ובלוחות הזמנים. משמש כיועץ וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. בעל נסיון של 8 שנים לפחות בניהול פרויקטים וניסיון בניהול 10 עובדים לפחות.", "source": "help_zsft.pdf", "page": 1}, {"domain": "ניהול", "occupation": "מנהל פיתוח", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5121", "codeSmallSoftwareHouse": "5181", "rateSoftwareHouse": 286, "rateSmallSoftwareHouse": 257, "description": "מנהל פיתוח בפרויקט. אחראי לניהול צוותי פיתוח וראשי הצוותים. מגדיר יעדים תפעוליים ותכניות עבודה בתחומי פעילותו וקובע את אופן השימוש במשאבים כדי לעמוד במטרות ובלוחות הזמנים. משמש כיועץ וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. מבצע אינטגרציה בין גורמים מקצועים בפרויקט. בעל ניסיון של 8 שנים לפחות בפיתוח תוכנה ומתוכן 3 שנים לפחות בניהול צוות פיתוח.", "source": "help_zsft.pdf", "page": 1}, {"domain": "ניהול", "occupation": "מנהל יישום", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5122", "codeSmallSoftwareHouse": "5182", "rateSoftwareHouse": 286, "rateSmallSoftwareHouse": 257, "description": "מנהל יישום בפרויקט. אחראי לניהול צוותי יישום וראשי הצוותים. מגדיר יעדים תפעוליים ותכניות עבודה בתחומי פעילותו וקובע את אופן השימוש במשאבים כדי לעמוד במטרות ובלוחות הזמנים. משמש כיועץ וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. מבצע אינטגרציה בין גורמים מקצועים בפרויקט. בעל ניסיון של 8 שנים לפחות ביישום, מתוכן 3 שנים לפחות בניהול צוות יישום. עיסוק זה אינו בשימוש לפרויקטים בתחום פיתוח אמל\"ח.", "source": "help_zsft.pdf", "page": 1}, {"domain": "ניהול", "occupation": "מנהל תשתיות מחשוב", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5123", "codeSmallSoftwareHouse": "5183", "rateSoftwareHouse": 286, "rateSmallSoftwareHouse": 257, "description": "מנהל תשתיות בפרויקט מחשוב. אחראי לניהול צוותי תשתיות וראשי הצוותים. מגדיר יעדים תפעוליים ותכניות עבודה בתחומי פעילותו וקובע את אופן השימוש במשאבים כדי לעמוד במטרות ובלוחות הזמנים. משמש כיועץ וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. מבצע אינטגרציה בין גורמים מקצועים בפרויקט. בעל ניסיון של 8 שנים לפחות ביישום תשתיות, מתוכן 3 שנים לפחות בניהול צוות תשתיות. עיסוק זה אינו בשימוש לפרויקטים בתחום פיתוח אמל\"ח.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח / תכניתן זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5124", "codeSmallSoftwareHouse": "5184", "rateSoftwareHouse": 134, "rateSmallSoftwareHouse": 121, "description": "מבצע פיתוח תוכנה, עיצוב )ngiseD( למערכות תוכנה אפליקטיביות, ביצוע סקרי קוד והכשרת עמיתים. עד 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח / תכניתן מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5125", "codeSmallSoftwareHouse": "5185", "rateSoftwareHouse": 177, "rateSmallSoftwareHouse": 159, "description": "מבצע פיתוח תוכנה, עיצוב )ngiseD( למערכות תוכנה אפליקטיביות, ביצוע סקרי קוד והכשרת עמיתים. מעל 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח / תכניתן בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5126", "codeSmallSoftwareHouse": "5186", "rateSoftwareHouse": 199, "rateSmallSoftwareHouse": 179, "description": "מבצע פיתוח תוכנה, עיצוב )ngiseD( למערכות תוכנה אפליקטיביות, ביצוע סקרי קוד והכשרת עמיתים. מעל 5 שנות ניסיון.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "ר' צוות פיתוח", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5127", "codeSmallSoftwareHouse": "5187", "rateSoftwareHouse": 268, "rateSmallSoftwareHouse": 241, "description": "מנהל ישירות ומנחה מקצועית מספר עובדים. בעל אחריות כוללת לנושאים כגון כתיבה, ניתוח ועיצוב מערכות, תכנון, תכנות, יישום, הטמעה, אחזקה ואבטחת איכות של מערכות תוכנה. מקבל משימות מוגדרות, מקצה אותן לכפופים לו ומפקח על עבודתם תוך שמירה על איכות העבודה ונהלי עבודה תוך עמידה בלוחות זמנים. משמש כיועץ מקצועי וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. מדווח למנהל הפיתוח או לרמת ניהולית בגוף הדורש. מגדיר יעדים תפעוליים ותכניות עבודה בתחומי פעילותו וקובע את אופן השימוש במשאבים כדי לעמוד במטרות ובלוחות הזמנים. ביצוע סקרי קוד למפתחים. בעל ניסיון של 5 שנים לפחות בפיתוח תוכנה ומתוכן לפחות שנתיים בניהול צוות פיתוח.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח / תוכניתן זמן אמת", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5128", "codeSmallSoftwareHouse": "5188", "rateSoftwareHouse": 216, "rateSmallSoftwareHouse": 194, "description": "מפתח תוכנת זמן אמת העוסק בניתוח צרכים, עיצוב, פיתוח תוכנה, ניפוי שגיאות, תחזוקה ותמיכה במערכות זמן אמת )emit-laeR(, מערכות משובצות מחשב )deddebmE(, עיבוד אותות, עיבוד תמונה, וכו’. בעל השכלה אקדמאית במדעי המחשב, הנדסת מחשבים בעל ניסיון של 5 שנים ומעלה.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מומחה ייחודי למערכת תכנה, מידע ותקשוב", "seniority": "מומחה", "minYears": 8, "maxYears": 99, "codeSoftwareHouse": "5129", "codeSmallSoftwareHouse": "5189", "rateSoftwareHouse": 258, "rateSmallSoftwareHouse": 232, "description": "מומחה תוכנה בעל ידע מעמיק וייחודי בתחומים טכנולוגיים. מהווה סמכות מקצועית, עוסק בפתרון בעיות מורכבות. מומחה בתחומים שאינם מוגדרים בקטגוריות האחרות. על הגוף הדורש לנמק את ההכרה במעמדו המקצועי של היועץ כאמור.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח אפליקציות מובייל", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5130", "codeSmallSoftwareHouse": "5190", "rateSoftwareHouse": 243, "rateSmallSoftwareHouse": 219, "description": "מפתח מובייל העוסק בפיתוח אפליקציות לסלולאר )אנדרואיד/SOI(, תוך שימוש במערכות ההפעלה הנפוצות במכשירים אלו. בעל ניסיון בהעלאת האפליקציות לאפסטור ולגוגל yalp. בעל ניסיון של 3 שנים ומעלה.", "source": "help_zsft.pdf", "page": 1}, {"domain": "תוכנה", "occupation": "מפתח אלגוריתמים", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5131", "codeSmallSoftwareHouse": "5191", "rateSoftwareHouse": 224, "rateSmallSoftwareHouse": 202, "description": "מפתח אלגוריתמים העוסק באפיון בעיות, מתן פתרונות אלגוריתמיים ומימושם בתוכנה. בעל השכלה אקדמית בתחום מתמטיקה ו/או מדעי המחשב ו/או תחום רלוונטי אחר, בעל ניסיון של 3 שנים ומעלה.", "source": "help_zsft.pdf", "page": 1}, {"domain": "ניתוח מערכות", "occupation": "מנתח מערכות זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5132", "codeSmallSoftwareHouse": "5192", "rateSoftwareHouse": 165, "rateSmallSoftwareHouse": 149, "description": "מנתח מערכות בעל יכולת עבודה עצמאית. עוסק בניתוח, איפיון ועיצוב של מערכות תוכנה, לרבות הגדרת דרישות והכנת מפרטי מערכות, ליווי תהליכי בדיקות, ליווי תהליך ההטמעה והדרכת המשתמשים לרבות מתן מענה לשאלות/תקלות. שנתיים ניסיון לפחות.", "source": "help_zsft.pdf", "page": 2}, {"domain": "ניתוח מערכות", "occupation": "מנתח מערכות מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5133", "codeSmallSoftwareHouse": "5193", "rateSoftwareHouse": 200, "rateSmallSoftwareHouse": 180, "description": "מנתח מערכות בעל יכולת עבודה עצמאית. עוסק בניתוח, איפיון ועיצוב של מערכות תוכנה, לרבות הגדרת דרישות והכנת מפרטי מערכות, ליווי תהליכי בדיקות, ליווי תהליך ההטמעה והדרכת המשתמשים לרבות מתן מענה לשאלות/תקלות. 5 שנות ניסיון לפחות.", "source": "help_zsft.pdf", "page": 2}, {"domain": "ניתוח מערכות", "occupation": "מנתח מערכות בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5134", "codeSmallSoftwareHouse": "5194", "rateSoftwareHouse": 230, "rateSmallSoftwareHouse": 207, "description": "מנתח מערכות בעל יכולת עבודה עצמאית. עוסק בניתוח, איפיון ועיצוב של מערכות תוכנה, לרבות הגדרת דרישות והכנת מפרטי מערכות, ליווי תהליכי בדיקות, ליווי תהליך ההטמעה והדרכת המשתמשים לרבות מתן מענה לשאלות/תקלות. 7 שנות ניסיון לפחות.", "source": "help_zsft.pdf", "page": 2}, {"domain": "תשתיות", "occupation": "איש תוכנת תשתית זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5135", "codeSmallSoftwareHouse": "5195", "rateSoftwareHouse": 153, "rateSmallSoftwareHouse": 138, "description": "מפתח תוכנה בתחום התשתיות ברמת ה-dne-woL, כגון: מערכות הפעלה, מערכות/תשתיות תקשורת, פרוטוקולים, ממשקים, שרתי אפליקציה, מסדי נתונים, סביבות beW וכו'. עוסק בין היתר בניתוח צרכים, עיצוב, פיתוח תוכנה, ניפוי שגיאות, תחזוקה ותמיכה, ו/או התאמה של מערכות התוכנה לצרכים ספציפיים של הלקוח. עד שנתיים ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "תשתיות", "occupation": "איש תוכנת תשתית מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5136", "codeSmallSoftwareHouse": "5196", "rateSoftwareHouse": 186, "rateSmallSoftwareHouse": 167, "description": "מפתח תוכנה בתחום התשתיות ברמת ה-dne-woL, כגון: מערכות הפעלה, מערכות/תשתיות תקשורת, פרוטוקולים, ממשקים, שרתי אפליקציה, מסדי נתונים, סביבות beW וכו'. עוסק בין היתר בניתוח צרכים, עיצוב, פיתוח תוכנה, ניפוי שגיאות, תחזוקה ותמיכה, ו/או התאמה של מערכות התוכנה לצרכים ספציפיים של הלקוח. מעל שנתיים ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "תשתיות", "occupation": "איש תוכנת תשתית בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5137", "codeSmallSoftwareHouse": "5197", "rateSoftwareHouse": 220, "rateSmallSoftwareHouse": 198, "description": "מפתח תוכנה בתחום התשתיות ברמת ה-dne-woL, כגון: מערכות הפעלה, מערכות/תשתיות תקשורת, פרוטוקולים, ממשקים, שרתי אפליקציה, מסדי נתונים, סביבות beW וכו'. עוסק בין היתר בניתוח צרכים, עיצוב, פיתוח תוכנה, ניפוי שגיאות, תחזוקה ותמיכה, ו/או התאמה של מערכות התוכנה לצרכים ספציפיים של הלקוח. מעל 5 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "תשתיות", "occupation": "איש תוכנת תשתית מומחה", "seniority": "מומחה", "minYears": 8, "maxYears": 99, "codeSoftwareHouse": "5138", "codeSmallSoftwareHouse": "5198", "rateSoftwareHouse": 246, "rateSmallSoftwareHouse": 221, "description": "מפתח תוכנה בתחום התשתיות ברמת ה-dne-woL, כגון: מערכות הפעלה, מערכות/תשתיות תקשורת, פרוטוקולים, ממשקים, שרתי אפליקציה, מסדי נתונים, סביבות beW וכו'. עוסק בין היתר בניתוח צרכים, עיצוב, פיתוח תוכנה, ניפוי שגיאות, תחזוקה ותמיכה, ו/או התאמה של מערכות התוכנה לצרכים ספציפיים של הלקוח. מעל 7 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "תשתיות", "occupation": "ר' צוות תוכנת תשתית", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5139", "codeSmallSoftwareHouse": "5199", "rateSoftwareHouse": 268, "rateSmallSoftwareHouse": 241, "description": "מנהל ישירות ומנחה מקצועית מספר עובדים. בעל אחריות כוללת לביצוע פעילות לשיפורי ביצועי המערכת, ביצוע פעילות של התקנות ו/או שדרוגים ו/או הכנסות תיקונים ו/או ניטור ו/או תחזוקה מונעת בתחום התשתיות של המערכת, מתן מענה לתקלות בתחום התשתיות. מקיים קשר עם לקוחות/משתמשים. מקבל משימות מוגדרות, מקצה אותן לכפופים לו ומפקח על עבודתם תוך שמירה על איכות העבודה ונהלי עבודה תוך עמידה בלוחות זמנים. משמש כיועץ מקצועי וסמכות מקצועית לכפופים לו בפתרון בעיות וניהול לוחות זמנים. מדווח למנהל הפרויקט או לרמת ניהולית בגוף הדורש. בעל ניסיון של 5 שנים ומעלה בתחום התשתיות ומתוכנן שנתיים לפחות בניהול צוות עובדים. עיסוק זה אינו בשימוש לפרויקטים בתחום פיתוח אמל\"ח.", "source": "help_zsft.pdf", "page": 2}, {"domain": "טכנאי / תקשורת ורשתות", "occupation": "טכנאי / מתקין CP זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5140", "codeSmallSoftwareHouse": "5200", "rateSoftwareHouse": 125, "rateSmallSoftwareHouse": 113, "description": "עוסק בהתקנה של ציוד ורכיבים במחשבים אישיים, תוכנות תשתית וחבילות תוכנה בסיסיות. עוסק בהתקנה של מערכות CP אצל המשתמשים בארגון, לרבות התקנות חומרה, סיוע טכני, טיפול בתקלות ותמיכה שוטפת במשתמשים ובמערכות. איתור, איבחון ותיקון תקלות במערכות CP. עד 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "טכנאי / תקשורת ורשתות", "occupation": "טכנאי / מתקין CP מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5141", "codeSmallSoftwareHouse": "5201", "rateSoftwareHouse": 150, "rateSmallSoftwareHouse": 135, "description": "עוסק בהתקנה של ציוד ורכיבים במחשבים אישיים, תוכנות תשתית וחבילות תוכנה בסיסיות. עוסק בהתקנה של מערכות CP אצל המשתמשים בארגון, לרבות התקנות חומרה, סיוע טכני, טיפול בתקלות ותמיכה שוטפת במשתמשים ובמערכות. איתור, איבחון ותיקון תקלות במערכות CP. מעל 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "טכנאי / תקשורת ורשתות", "occupation": "איש תקשורת ורשתות מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5142", "codeSmallSoftwareHouse": "5202", "rateSoftwareHouse": 191, "rateSmallSoftwareHouse": 172, "description": "עוסק בהתקנת רשתות תקשורת אצל המשתמשים בארגון, לרבות התקנות חומרה, רשתות ותוכנה, סיוע טכני ותמיכה שוטפת במשתמשים ובמערכות. בעל ידע טכני רב ונסיון עשיר בנושאי רשתות תקשורת ויכולות לאיבחון ואיתור ותיקון תקלות ברשתות תקשורת. מעל 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "טכנאי / תקשורת ורשתות", "occupation": "איש תקשורת ורשתות בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5143", "codeSmallSoftwareHouse": "5203", "rateSoftwareHouse": 210, "rateSmallSoftwareHouse": 189, "description": "עוסק בהתקנת רשתות תקשורת אצל המשתמשים בארגון, לרבות התקנות חומרה, רשתות ותוכנה, סיוע טכני ותמיכה שוטפת במשתמשים ובמערכות. בעל ידע טכני רב ונסיון עשיר בנושאי רשתות תקשורת ויכולות לאיבחון ואיתור ותיקון תקלות ברשתות תקשורת. מעל 5 שנות ניסיון.", "source": "help_zsft.pdf", "page": 2}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "בודק תוכנה זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5144", "codeSmallSoftwareHouse": "5204", "rateSoftwareHouse": 85, "rateSmallSoftwareHouse": 77, "description": "בודק תוכנה העוסק כתיבת תסריטי בדיקות וביצועם, בבדיקת פעילותן התקינה של מערכות התוכנה שפותחו. עד שנה ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "בודק תוכנה מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5145", "codeSmallSoftwareHouse": "5205", "rateSoftwareHouse": 120, "rateSmallSoftwareHouse": 108, "description": "בודק תוכנה העוסק כתיבת תסריטי בדיקות וביצועם, בבדיקת פעילותן התקינה של מערכות התוכנה שפותחו. מעל שנה ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "ראש צוות בדיקות תוכנה", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5146", "codeSmallSoftwareHouse": "5206", "rateSoftwareHouse": 186, "rateSmallSoftwareHouse": 167, "description": "מנהל צוות של בודקי תוכנה ואחראי על הכשרת בודקי תוכנה, בניית תוכנית בדיקות, כתיבת תסריטי בדיקות וביצוען, ניהול ומעקב אחר התקדמות תוכנית הבדיקות, מקצה משימות מוגדרות לכפופים לו, מנחה ומפקח על עבודתם תוך שמירה על איכות העבודה, נהלים ועמידה בלוחות זמנים. יועץ מקצועי לצוות ומיישם שיטות ומתודולוגיות בדיקה תוך שימוש בכלי הבדיקות הנמצאים בשימוש הגוף הדורש. מנחה מקצועית מספר בודקי תוכנה, בעל ניסיון בבדיקות תוכנה של 4 שנים ולפחות שנתיים ניסיון בניהול צוות בדיקות.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "בודק עומסים וביצועים זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5147", "codeSmallSoftwareHouse": "5207", "rateSoftwareHouse": 126, "rateSmallSoftwareHouse": 113, "description": "בודק עומסים וביצועים העוסק כתיבת תסריטי בדיקות וביצועים, בבדיקת פעילותן התקינה של מערכות התוכנה שפותחו וניתוח תוצאות הבדיקות ומתן המלצות לצורך שיפור הביצועים. עד 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "בודק עומסים וביצועים מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5148", "codeSmallSoftwareHouse": "5208", "rateSoftwareHouse": 179, "rateSmallSoftwareHouse": 161, "description": "בודק עומסים וביצועים העוסק כתיבת תסריטי בדיקות וביצועים, בבדיקת פעילותן התקינה של מערכות התוכנה שפותחו וניתוח תוצאות הבדיקות ומתן המלצות לצורך שיפור הביצועים. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "איש א\"א תוכנה זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5149", "codeSmallSoftwareHouse": "5209", "rateSoftwareHouse": 158, "rateSmallSoftwareHouse": 142, "description": "מנתח מערכות עם ניסיון של עד 4 שנים באבטחת איכות.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "איש א\"א תוכנה בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5150", "codeSmallSoftwareHouse": "5210", "rateSoftwareHouse": 189, "rateSmallSoftwareHouse": 170, "description": "מנתח מערכות עם ניסיון של 4 שנים לפחות באבטחת איכות.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "איש בדיקות אוטומטיות זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5151", "codeSmallSoftwareHouse": "5211", "rateSoftwareHouse": 126, "rateSmallSoftwareHouse": 113, "description": "עוסק בדיקות אוטומטיות הכולל כתיבת תסריטי בדיקות וביצוען באמצעות כלי בדיקה אוטומטיים וניתוח תוצאות הבדיקות. עד 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "בדיקות תוכנה / עומסים / אוטומטיות ואבטחת איכות", "occupation": "איש בדיקות אוטומטיות מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5152", "codeSmallSoftwareHouse": "5212", "rateSoftwareHouse": 179, "rateSmallSoftwareHouse": 161, "description": "עוסק בדיקות אוטומטיות הכולל כתיבת תסריטי בדיקות וביצוען באמצעות כלי בדיקה אוטומטיים וניתוח תוצאות הבדיקות. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 3}, {"domain": "הדרכה ותמיכה טכנית", "occupation": "מדריך / מטמיע", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5153", "codeSmallSoftwareHouse": "5213", "rateSoftwareHouse": 75, "rateSmallSoftwareHouse": 68, "description": "עוסק בהדרכה והטמעה של משתמשים במערכת הן באופן פרונטלי והן באופן לא פרונטלי )לרבות טלפוני(. בעל ניסיון של שנה לפחות בהדרכה.", "source": "help_zsft.pdf", "page": 3}, {"domain": "הדרכה ותמיכה טכנית", "occupation": "ר' צוות הדרכה", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5154", "codeSmallSoftwareHouse": "5214", "rateSoftwareHouse": 114, "rateSmallSoftwareHouse": 103, "description": "מדריך לקוחות המנהל ישירות צוות של מדריכי לקוחות. מקצה משימות לכפופים לו מנחה ומפקח על עבודתם תוך שמירה על איכות העבודה ונהלי הארגון ועמידה בלוחות זמנים. משמש כיועץ מקצועי לצוות ומיישם שיטות ונהלי עבודה. עוסק בבניית תוכנית הדרכה, מעקב אחר התקדמות תוכנית ההדרכה, פיתוח חומרי הדרכה, הכשרת מדריכים ומטמיעים וניהול צוות/צוותי הדרכה. ניסיון של 4 שנים בהדרכה ולפחות שנה בניהול צוות הדרכה.", "source": "help_zsft.pdf", "page": 3}, {"domain": "הדרכה ותמיכה טכנית", "occupation": "מנהל הדרכה", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5155", "codeSmallSoftwareHouse": "5215", "rateSoftwareHouse": 196, "rateSmallSoftwareHouse": 176, "description": "המנהל ישירות צוותים של מדריכי לקוחות. מקצה משימות לכפופים לו מנחה ומפקח על עבודתם תוך שמירה על איכות העבודה ונהלי הארגון ועמידה בלוחות זמנים. משמש כיועץ מקצועי לצוות ומיישם שיטות ונהלי עבודה. עוסק בבניית תוכנית הדרכה, מעקב אחר התקדמות תוכנית ההדרכה, פיתוח חומרי הדרכה, הכשרת מדריכים ומטמיעים וניהול צוות/צוותי הדרכה. ניסיון של 4 שנים בהדרכה ולפחות שנתיים בניהול הדרכה.", "source": "help_zsft.pdf", "page": 3}, {"domain": "הדרכה ותמיכה טכנית", "occupation": "נציג תמיכה טכנית", "seniority": "כללי", "minYears": 0, "maxYears": 99, "codeSoftwareHouse": "5156", "codeSmallSoftwareHouse": "5216", "rateSoftwareHouse": 53, "rateSmallSoftwareHouse": 48, "description": "נציג תמיכה טכנית מספק שירותי תמיכה טכנית לארגון באמצעות הטלפון או באמצעים ממוחשבים )דוא\"ל, אינטרנט וכו'(, כולל אבחון מרחוק של הבעיה ומתן פתרון ו/או הדרכה לפתרון. נמצא בקשר עם אנשי פיתוח והנדסה לצורך בחינת פתרון ללקוחות והעברת משוב מלקוחות הארגון לצורך שיפור.", "source": "help_zsft.pdf", "page": 3}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "מעצב ממשק משתמש מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5157", "codeSmallSoftwareHouse": "5217", "rateSoftwareHouse": 162, "rateSmallSoftwareHouse": 146, "description": "מעצב ממשק משתמש בעל יכולת עבודה עצמאית. עוסק בעיצוב ממשקים )IUG(, יצירת מסמכי עיצוב ויישום רעיונות גרפיים )בדרך כלל אפליקציות תוכנה, אינטרנט או סלולאר(. הנדסת אנוש ובניית קונספט משתמש עבור בניית מערכת חדשה. אפיון פתרונות עיצוביים וקנספטולים למערכת תוכנה. הסמכה בתחום העיצוב. מעל שנתיים ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "מעצב ממשק משתמש בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5158", "codeSmallSoftwareHouse": "5218", "rateSoftwareHouse": 198, "rateSmallSoftwareHouse": 178, "description": "מעצב ממשק משתמש בעל יכולת עבודה עצמאית. עוסק בעיצוב ממשקים )IUG(, יצירת מסמכי עיצוב ויישום רעיונות גרפיים )בדרך כלל אפליקציות תוכנה, אינטרנט או סלולאר(. הנדסת אנוש ובניית קונספט משתמש עבור בניית מערכת חדשה. אפיון פתרונות עיצוביים וקנספטולים למערכת תוכנה. הסמכה בתחום העיצוב. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "עורך תוכן מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5159", "codeSmallSoftwareHouse": "5219", "rateSoftwareHouse": 92, "rateSmallSoftwareHouse": 83, "description": "איסוף ועריכת חומרים לתוכן האתר כגון: רעיונות ותחקירים. כתיבת תכנים שיווקיים ותדמיתיים, עריכה לשונית ויכולת ניסוח ברמה גבוהה, התאמת חומר מקצועי לצורכי פרסום באתרי הארגון. התאמת האתר למנועי חיפוש, תקשורת מול גורמים טכניים )צוות פיתוח ומעצב גרפי(, סיוע והדרכה למזין התוכן. תיתכן עריכה בשפות זרות. ניסיון מוכח בעריכת תכנים לאתר אינטרנט, ניסיון וידע בניהול סטטיסטיקות באתר. ניסיון של 4 לפחות.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "עורך תוכן בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5160", "codeSmallSoftwareHouse": "5220", "rateSoftwareHouse": 126, "rateSmallSoftwareHouse": 113, "description": "איסוף ועריכת חומרים לתוכן האתר כגון: רעיונות ותחקירים. כתיבת תכנים שיווקיים ותדמיתיים, עריכה לשונית ויכולת ניסוח ברמה גבוהה, התאמת חומר מקצועי לצורכי פרסום באתרי הארגון. התאמת האתר למנועי חיפוש, תקשורת מול גורמים טכניים )צוות פיתוח ומעצב גרפי(, סיוע והדרכה למזין התוכן. תיתכן עריכה בשפות זרות. ניסיון מוכח בעריכת תכנים לאתר אינטרנט, ניסיון וידע בניהול סטטיסטיקות באתר. ניסיון של 6 שנים לפחות.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "מזין תוכן זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5161", "codeSmallSoftwareHouse": "5221", "rateSoftwareHouse": 58, "rateSmallSoftwareHouse": 52, "description": "אחראי הכנסת תכנים ועדכונים לאתרי הארגון, מציאת פתרונות יצירתיים להזנת תכנים, עבודה לפי הגדרות ותבניות שהוגדרו בעיצוב בניית האתר. טיפול במשימות מורכבות ועריכה בשפות זרות. עד שנה ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "מזין תוכן מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5162", "codeSmallSoftwareHouse": "5222", "rateSoftwareHouse": 81, "rateSmallSoftwareHouse": 73, "description": "אחראי הכנסת תכנים ועדכונים לאתרי הארגון, מציאת פתרונות יצירתיים להזנת תכנים, עבודה לפי הגדרות ותבניות שהוגדרו בעיצוב בניית האתר. טיפול במשימות מורכבות ועריכה בשפות זרות. ניסיון מוכח בהזנת תכנים של 3 שנים לפחות.", "source": "help_zsft.pdf", "page": 4}, {"domain": "עיצוב ממשק משתמש ועריכת תוכן", "occupation": "מזין תוכן בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5163", "codeSmallSoftwareHouse": "5223", "rateSoftwareHouse": 105, "rateSmallSoftwareHouse": 95, "description": "אחראי הכנסת תכנים ועדכונים לאתרי הארגון, מציאת פתרונות יצירתיים להזנת תכנים, עבודה לפי הגדרות ותבניות שהוגדרו בעיצוב בניית האתר. טיפול במשימות מורכבות ועריכה בשפות זרות. ניסיון מוכח בהזנת תכנים של 6 שנים לפחות.", "source": "help_zsft.pdf", "page": 4}, {"domain": "ארכיטקט מערכת", "occupation": "ארכיטקט מערכת מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5164", "codeSmallSoftwareHouse": "5224", "rateSoftwareHouse": 238, "rateSmallSoftwareHouse": 214, "description": "עובד מקצועי בעל ידע מעמיק בעיצוב מערכות ובחירת טכנולוגיות למימושן. עוסק בתחום של בנית ארכיטקטורת מערכת )חומרה ו/או תוכנה(. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "ארכיטקט מערכת", "occupation": "ארכיטקט מערכת בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5165", "codeSmallSoftwareHouse": "5225", "rateSoftwareHouse": 260, "rateSmallSoftwareHouse": 234, "description": "עובד מקצועי בעל ידע מעמיק בעיצוב מערכות ובחירת טכנולוגיות למימושן. עוסק בתחום של בנית ארכיטקטורת מערכת )חומרה ו/או תוכנה(. מעל 6 שנות ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "ארכיטקט מערכת", "occupation": "ארכיטקט מערכת מומחה", "seniority": "מומחה", "minYears": 8, "maxYears": 99, "codeSoftwareHouse": "5166", "codeSmallSoftwareHouse": "5226", "rateSoftwareHouse": 299, "rateSmallSoftwareHouse": 269, "description": "עובד מקצועי בעל ידע מעמיק בעיצוב מערכות ובחירת טכנולוגיות למימושן. עוסק בתחום של בנית ארכיטקטורת מערכת )חומרה ו/או תוכנה(. מעל 8 שנות ניסיון.", "source": "help_zsft.pdf", "page": 4}, {"domain": "יישום", "occupation": "מיישם זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5167", "codeSmallSoftwareHouse": "5227", "rateSoftwareHouse": 153, "rateSmallSoftwareHouse": 138, "description": "מיישם מערכות העוסק בתחומי היישום ובחבילות התוכנה הרלוונטיות. אחראי ליישום, התאמה והטמעה של חבילת התוכנה בארגון לרבות: כתיבת מסמכי אפיון כולל לתהליכי הסבה וממשקים, כתיבת תסריטי בדיקות וביצוען. לעיתים אחראי לאינטגרציה בין המודולים השונים של מערכת וכן לאינטגרציה בין מערכות למערכות הליבה של הלקוח. מעל שנתיים ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "יישום", "occupation": "מיישם מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5168", "codeSmallSoftwareHouse": "5228", "rateSoftwareHouse": 219, "rateSmallSoftwareHouse": 197, "description": "מיישם מערכות העוסק בתחומי היישום ובחבילות התוכנה הרלוונטיות. אחראי ליישום, התאמה והטמעה של חבילת התוכנה בארגון לרבות: כתיבת מסמכי אפיון כולל לתהליכי הסבה וממשקים, כתיבת תסריטי בדיקות וביצוען. לעיתים אחראי לאינטגרציה בין המודולים השונים של מערכת וכן לאינטגרציה בין מערכות למערכות הליבה של הלקוח. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "יישום", "occupation": "מיישם בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5169", "codeSmallSoftwareHouse": "5229", "rateSoftwareHouse": 255, "rateSmallSoftwareHouse": 230, "description": "מיישם מערכות העוסק בתחומי היישום ובחבילות התוכנה הרלוונטיות. אחראי ליישום, התאמה והטמעה של חבילת התוכנה בארגון לרבות: כתיבת מסמכי אפיון כולל לתהליכי הסבה וממשקים, כתיבת תסריטי בדיקות וביצוען. לעיתים אחראי לאינטגרציה בין המודולים השונים של מערכת וכן לאינטגרציה בין מערכות למערכות הליבה של הלקוח. מעל 6 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "מסדי נתונים )ABD(", "occupation": "איש מסדי נתונים )ABD( מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5170", "codeSmallSoftwareHouse": "5230", "rateSoftwareHouse": 199, "rateSmallSoftwareHouse": 179, "description": "עובד מנוסה בתחום מסדי נתונים )ABD( לרבות סיוע מקצועי בתחום מסדי נתונים, תכנון, התקנה, קנפוג וניטור של מסד/י הנתונים, גיבוי ושחזור של מסד/י הנתונים, מתן מענה לתקלות במסד/י הנתונים. מעל 4 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "מסדי נתונים )ABD(", "occupation": "איש מסדי נתונים )ABD( בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5171", "codeSmallSoftwareHouse": "5231", "rateSoftwareHouse": 240, "rateSmallSoftwareHouse": 216, "description": "עובד מיומן בעל הבנה מעמיקה ונסיון עשיר בתחום מסדי נתונים )ABD( לרבות סיוע מקצועי בתחום מסדי נתונים, תכנון, התקנה, קנפוג וניטור של מסד/י הנתונים, גיבוי ושחזור של מסד/י הנתונים, מתן מענה לתקלות במסד/י הנתונים. מעל 6 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "מסדי נתונים )ABD(", "occupation": "איש מסדי נתונים )ABD( מומחה", "seniority": "מומחה", "minYears": 8, "maxYears": 99, "codeSoftwareHouse": "5172", "codeSmallSoftwareHouse": "5232", "rateSoftwareHouse": 267, "rateSmallSoftwareHouse": 240, "description": "עובד מיומן בעל הבנה מעמיקה ונסיון עשיר בתחום מסדי נתונים )ABD( לרבות סיוע מקצועי בתחום מסדי נתונים, תכנון, התקנה, קנפוג, ניטור ושיפור ביצועים של מסדי הנתונים, גיבוי ושחזור של מסדי הנתונים, מתן מענה לתקלות במסדי הנתונים. מעל 8 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "אבטחת מידע וסייבר", "occupation": "איש אבטחת מידע וסייבר זוטר", "seniority": "זוטר", "minYears": 0, "maxYears": 3, "codeSoftwareHouse": "5173", "codeSmallSoftwareHouse": "5233", "rateSoftwareHouse": 220, "rateSmallSoftwareHouse": 198, "description": "עובד מקצועי בתחום אבטחת מערכות מידע. עוסק בתכנון, יישום, הפעלה, תחזוקה ובקרה של מערכות ונהלים לאבטחת מידע בארגון ובעולם הסייבר. מבצע פעולות נדרשות לשם מניעה, איתור וזיהוי חריגים בתחום אבטחת המידע. בעל ידע טכני, נסיון מעשי ויכולת עבודה עצמאית. בעיסוקים ספציפים יידרש גם הוכחת הסמכה מעבר להוכחת שנות ניסיון. עד 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "אבטחת מידע וסייבר", "occupation": "איש אבטחת מידע וסייבר מנוסה", "seniority": "מנוסה", "minYears": 3.01, "maxYears": 5, "codeSoftwareHouse": "5174", "codeSmallSoftwareHouse": "5234", "rateSoftwareHouse": 258, "rateSmallSoftwareHouse": 232, "description": "עובד מקצועי בתחום אבטחת מערכות מידע. עוסק בתכנון, יישום, הפעלה, תחזוקה ובקרה של מערכות ונהלים לאבטחת מידע בארגון ובעולם הסייבר. מבצע פעולות נדרשות לשם מניעה, איתור וזיהוי חריגים בתחום אבטחת המידע. בעל ידע טכני, נסיון מעשי ויכולת עבודה עצמאית. בעיסוקים ספציפים יידרש גם הוכחת הסמכה מעבר להוכחת שנות ניסיון. מעל 3 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "אבטחת מידע וסייבר", "occupation": "איש אבטחת מידע וסייבר בכיר", "seniority": "בכיר", "minYears": 5.01, "maxYears": 99, "codeSoftwareHouse": "5175", "codeSmallSoftwareHouse": "5235", "rateSoftwareHouse": 271, "rateSmallSoftwareHouse": 244, "description": "עובד מקצועי בתחום אבטחת מערכות מידע. עוסק בתכנון, יישום, הפעלה, תחזוקה ובקרה של מערכות ונהלים לאבטחת מידע בארגון ובעולם הסייבר. מבצע פעולות נדרשות לשם מניעה, איתור וזיהוי חריגים בתחום אבטחת המידע. בעל ידע טכני, נסיון מעשי ויכולת עבודה עצמאית. בעיסוקים ספציפים יידרש גם הוכחת הסמכה מעבר להוכחת שנות ניסיון. מעל 5 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}, {"domain": "אבטחת מידע וסייבר", "occupation": "איש אבטחת מידע וסייבר מומחה", "seniority": "מומחה", "minYears": 8, "maxYears": 99, "codeSoftwareHouse": "5176", "codeSmallSoftwareHouse": "5236", "rateSoftwareHouse": 298, "rateSmallSoftwareHouse": 268, "description": "עובד מקצועי בתחום אבטחת מערכות מידע. עוסק באריטקטורת רשתות וקשרים ביניהן, תכנון, יישום, הפעלה, תחזוקה ובקרה של מערכות ונהלים לאבטחת מידע בארגון ובעולם הסייבר. מבצע פעולות נדרשות לשם מניעה, איתור וזיהוי חריגים בתחום אבטחת המידע. בעל ידע טכני, נסיון מעשי ויכולת עבודה עצמאית. בעיסוקים ספציפים יידרש גם הוכחת הסמכה מעבר להוכחת שנות ניסיון. מעל 7 שנות ניסיון.", "source": "help_zsft.pdf", "page": 5}], "consultants": [{"source_file": "help_zyoz.pdf", "page": "1", "activity": "שרטט, טכנאי והנדסאי זוטר", "criterion": "יקבע לשרטט, או לטכנאי זוטר, או להנדסאי זוטר - בעל ותק של עד 3 שנים."}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "אקדמאי זוטר, טכנאי והנדסאי", "criterion": "יקבע לאקדמאי בעל ותק עד 3 שנים, או לטכנאי או להנדסאי - בעל ותק בין 3 ל-7 שנים."}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "אקדמאי זוטר א', טכנאי א' והנדסאי א'", "criterion": "יקבע לאקדמאי בעל 9-0 שנות ותק, טכנאי והנדסאי בעלי 11-9 שנות ותק."}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "אקדמאי, טכנאי והנדסאי בכיר", "criterion": "יקבע לאקדמאי בעל ותק בין 7 ל-10 שנים, או לטכנאי בכיר ולהנדסאי בכיר בעל 10 שנות ותק ומעלה."}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "אקדמאי בכיר", "criterion": "יקבע לאקדמאי בעל ותק של 15-10 שנים"}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "יועץ בכיר", "criterion": "יקבע ליועץ העומד באחד הקריטריונים הבאים: 1. אקדמאי בעל 15 שנות ותק ומעלה. 4. אקדמאי בעל תואר שלישי ומעלה. 0. נושא משרה לשעבר בשרות הממשלתי בעל דרגה 44 ומעלה בדרוג המינהלי או דרגה מקבילה בדרוגים המקצועיים. 2. יוצא צבא בדרגת אל\"מ ומעלה."}, {"source_file": "help_zyoz.pdf", "page": "1", "activity": "מומחה", "criterion": "יינתן ליועץ בעל מומחיות הנדרשת ורלוונטית לביצוע העבודה, שלו ערך מוסף ייחודי ולא בלעדי."}], "general": [{"source_file": "help_zkll.pdf", "page": "1", "activity": "כ\"א כללי זוטר", "criterion": "כ\"א עם ניסיון של עד 5 שנים"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "כ\"א כללי", "criterion": "כ\"א עם ניסיון של 10-5 שנות ניסיון"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "כ\"א כללי בכיר", "criterion": "טכנאי שלו עד 5 שנות ניסיון ו/או כ\"א אחר שלו 10 שנות ניסיון ומעלה"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "איש צוות", "criterion": "אקדמאי שלו עד 5 שנות ניסיון ו/או טכנאי בעל 10-5 שנות ניסיון"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "איש צוות א'", "criterion": "אקדמאי בעל תואר שני ללא ניסיון"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "איש צוות בכיר", "criterion": "אקדמאי בעל 10-5 שנות ניסיון ו/או טכנאי עם 10 שנות ניסיון ומעלה"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "פיתוח, הנדסה ומקצועות חופשיים", "criterion": "אקדמאים במקצועות הפיתוח ההנדסה בעלי 10 שנות ותק ומעלה. לבעלי תואר שני 10-5 שנות ניסיון"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "מפתח בכיר", "criterion": "אקדמאי בעל תואר שני שלו 10 שנות ותק ומעלה"}, {"source_file": "help_zkll.pdf", "page": "1", "activity": "מפתח מומחה", "criterion": "אקדמאי שלו 15 שנות ניסיון לפחות ו/או בעל תואר שלישי ממוסד אקדמאי מוכר, והוא בעל כישורים מיוחדים ו/או ידע ייחודי הנדרש לביצוע עבודה בתחום התמחותו"}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("tariff-data").textContent);
+    const $ = (id) => document.getElementById(id);
+    const clean = (value) => String(value || "").replace(/\s+/g, " ").trim();
+    const normalize = (value) => clean(value).toLowerCase().replace(/["']/g, "").replace(/[^\w\u0590-\u05ff]+/g, " ").trim();
+    const stopWords = ["של", "עם", "או", "על", "עד", "בעל", "בעלי", "שנות", "שנים", "ניסיון", "נסיון", "ותק", "איש"];
+    const tokens = (value) => new Set(normalize(value).split(" ").filter((item) => item.length > 1 && !stopWords.includes(item)));
+    const money = (value) => new Intl.NumberFormat("he-IL").format(value) + " ₪";
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function init() {
+      const domains = [...new Set(DATA.rates.map((row) => row.domain).filter(Boolean))].sort((a, b) => a.localeCompare(b, "he"));
+      $("domain").innerHTML = domains.map((domain) => `<option value="${escapeHtml(domain)}">${escapeHtml(domain)}</option>`).join("");
+      $("domain").value = domains.includes("תוכנה") ? "תוכנה" : domains[0];
+      fillOccupations();
+      $("domain").addEventListener("change", fillOccupations);
+      $("occupation").addEventListener("change", () => {
+        if ($("occupation").value) $("description").value = $("occupation").value;
+      });
+      $("track").addEventListener("change", toggleTrackFields);
+      $("calculate").addEventListener("click", calculate);
+      $("reset").addEventListener("click", resetForm);
+      toggleTrackFields();
+    }
+
+    function toggleTrackFields() {
+      const isSoftware = $("track").value === "software";
+      document.querySelectorAll(".softwareField, .supplierField").forEach((item) => {
+        item.style.display = isSoftware ? "" : "none";
+      });
+    }
+
+    function fillOccupations() {
+      const domain = $("domain").value;
+      const rows = DATA.rates.filter((row) => row.domain === domain);
+      $("occupation").innerHTML = '<option value="">בחירה לפי תיאור חופשי</option>' + rows
+        .map((row) => `<option value="${escapeHtml(row.occupation)}">${escapeHtml(row.occupation)}</option>`)
+        .join("");
+    }
+
+    function score(row, query, years) {
+      let value = 0;
+      const queryTokens = tokens(query);
+      const rowTokens = tokens(`${row.domain} ${row.occupation} ${row.seniority} ${row.description}`);
+      queryTokens.forEach((token) => {
+        if (rowTokens.has(token)) value += 12;
+      });
+
+      if (row.minYears <= years && years <= row.maxYears) value += 18;
+      else value -= Math.min(12, Math.min(Math.abs(years - row.minYears), Math.abs(years - row.maxYears)));
+
+      if (years <= 3 && row.seniority === "זוטר") value += 8;
+      if (years > 3 && years <= 5 && row.seniority === "מנוסה") value += 8;
+      if (years > 5 && row.seniority === "בכיר") value += 8;
+      if (years >= 8 && row.seniority === "מומחה") value += 8;
+      return value;
+    }
+
+    function calculate() {
+      if ($("track").value !== "software") {
+        calculateCriteria();
+        return;
+      }
+      const domain = $("domain").value;
+      const occupation = $("occupation").value;
+      const description = $("description").value;
+      const years = Number($("years").value || 0);
+      const query = occupation || description || domain;
+      const supplier = $("supplierType").value;
+      const rows = DATA.rates
+        .filter((row) => row.domain === domain)
+        .map((row) => ({ ...row, score: score(row, query, years) }))
+        .sort((a, b) => b.score - a.score);
+
+      if (!rows[0]) {
+        showNoResult();
+        return;
+      }
+      renderResult(rows[0], rows.slice(1, 5), supplier, years);
+    }
+
+    function calculateCriteria() {
+      const track = $("track").value;
+      const years = Number($("years").value || 0);
+      const education = $("education").value;
+      const sourceRows = track === "consultants" ? DATA.consultants : DATA.general;
+      const scored = sourceRows
+        .map((row) => ({ ...row, score: scoreCriteria(row, education, years) }))
+        .sort((a, b) => b.score - a.score);
+
+      if (!scored[0]) {
+        showNoResult();
+        return;
+      }
+      renderCriteriaResult(track, scored[0], scored.slice(1, 4), education, years);
+    }
+
+    function scoreCriteria(row, education, years) {
+      const text = `${row.activity} ${row.criterion}`;
+      let value = 0;
+      if (education !== "לא צוין" && text.includes(education)) value += 20;
+      if (education === "תואר שני" && text.includes("אקדמאי")) value += 12;
+      if (education === "תואר שלישי" && text.includes("תואר שלישי")) value += 35;
+      if (education === "הנדסאי" && text.includes("הנדסאי")) value += 24;
+      if (education === "טכנאי" && text.includes("טכנאי")) value += 24;
+      if (education === "אקדמאי" && text.includes("אקדמאי")) value += 20;
+
+      const numbers = [...text.matchAll(/\d+/g)].map((item) => Number(item[0])).filter((item) => item <= 50);
+      if (text.includes("עד") && numbers.length && years <= Math.max(...numbers)) value += 12;
+      if ((text.includes("ומעלה") || text.includes("לפחות")) && numbers.length && years >= Math.min(...numbers)) value += 14;
+      if (numbers.length >= 2) {
+        const low = Math.min(...numbers);
+        const high = Math.max(...numbers);
+        if (low <= years && years <= high) value += 14;
+      }
+      return value;
+    }
+
+    function renderCriteriaResult(track, best, alternatives, education, years) {
+      const label = track === "consultants" ? "יועצים" : "התקשרויות כלליות";
+      const name = clean($("workerName").value);
+      const confidence = Math.max(50, Math.min(95, Math.round(55 + best.score)));
+      $("result").innerHTML = `
+        <div class="resultHead">
+          <div>
+            <h2>${escapeHtml(best.activity)}</h2>
+            <p class="muted">${label}${name ? " · " + escapeHtml(name) : ""}</p>
+          </div>
+          <span class="badge">${confidence}% התאמה</span>
+        </div>
+        <div class="metrics">
+          <div class="metric big"><span>תעריף שעה</span><strong>לא חולץ</strong></div>
+          <div class="metric"><span>סוג בדיקה</span><strong>${escapeHtml(label)}</strong></div>
+          <div class="metric"><span>שנות ניסיון</span><strong>${years}</strong></div>
+        </div>
+        <div class="explain"><strong>סיווג לפי הקבצים:</strong> ${escapeHtml(best.criterion)}</div>
+        <div class="notice" style="margin-top: 14px;">בקבצים שצורפו, למסלול זה חולצו קריטריונים בלבד. סכומי התעריף מופיעים בטבלה/תמונה שלא חולצה כמספרים, ולכן לא מוצג סכום כדי לא להציג נתון לא מאומת.</div>
+        <div class="source">מקור נתון: ${escapeHtml(best.source_file || "")}, עמוד ${escapeHtml(best.page || "")}</div>
+        ${renderCriteriaAlternatives(alternatives)}
+      `;
+      window.currentSummary = `סיווג ${label}${name ? " עבור " + name : ""}: ${best.activity}, ${years} שנות ניסיון, השכלה: ${education}. קריטריון: ${best.criterion}.`;
+    }
+
+    function renderCriteriaAlternatives(items) {
+      const filtered = items.filter((item) => item.score > 0);
+      if (!filtered.length) return "";
+      return `<div class="alts"><h3>אפשרויות קרובות</h3>${filtered.map((item) => `<div class="alt"><div><strong>${escapeHtml(item.activity)}</strong><small>${escapeHtml(item.criterion)}</small></div><span></span><span class="badge">חלופה</span></div>`).join("")}</div>`;
+    }
+
+    function renderResult(best, alternatives, supplier, years) {
+      const rate = supplier === "small" ? best.rateSmallSoftwareHouse : best.rateSoftwareHouse;
+      const code = supplier === "small" ? best.codeSmallSoftwareHouse : best.codeSoftwareHouse;
+      const confidence = Math.max(55, Math.min(98, Math.round(64 + best.score * 1.5)));
+      const name = clean($("workerName").value);
+      const education = $("education").value;
+
+      $("result").innerHTML = `
+        <div class="resultHead">
+          <div>
+            <h2>${escapeHtml(best.occupation)}</h2>
+            <p class="muted">${escapeHtml(best.domain)} · ${escapeHtml(best.seniority)}${name ? " · " + escapeHtml(name) : ""}</p>
+          </div>
+          <span class="badge">${confidence}% התאמה</span>
+        </div>
+        <div class="metrics">
+          <div class="metric big"><span>תעריף שעה</span><strong>${money(rate)}</strong></div>
+          <div class="metric"><span>קוד פעילות</span><strong>${escapeHtml(code)}</strong></div>
+          <div class="metric"><span>שנות ניסיון</span><strong>${years}</strong></div>
+        </div>
+        <div class="explain"><strong>הסבר התאמה:</strong> התפקיד מתאים לקטגוריה "${escapeHtml(best.occupation)}" בתחום "${escapeHtml(best.domain)}". טווח הניסיון המשוער לקטגוריה הוא ${best.minYears}-${best.maxYears >= 99 ? "ומעלה" : best.maxYears} שנים.${education !== "לא צוין" ? " השכלה שנרשמה לבדיקה: " + escapeHtml(education) + "." : ""}</div>
+        <div class="source">מקור נתון: ${escapeHtml(best.source)}, עמוד ${best.page}</div>
+        <div class="tools"><button onclick="window.print()">הדפס / שמור PDF</button><button onclick="copySummary()">העתק סיכום</button></div>
+        ${renderCriteria(education)}
+        ${renderAlternatives(alternatives, supplier)}
+      `;
+
+      window.currentSummary = `תעריף לעובד${name ? " " + name : ""}: ${best.occupation}, תחום ${best.domain}, ${years} שנות ניסיון, קוד פעילות ${code}, תעריף שעה ${money(rate)}. מקור: ${best.source}, עמוד ${best.page}.`;
+    }
+
+    function renderCriteria(education) {
+      if (education === "לא צוין") return "";
+      const all = [
+        ...DATA.consultants.map((item) => ({ ...item, type: "יועצים" })),
+        ...DATA.general.map((item) => ({ ...item, type: "כוח אדם כללי" })),
+      ];
+      const key = education.replace("תואר שני", "אקדמאי");
+      const relevant = all
+        .filter((item) => item.criterion.includes(key) || item.activity.includes(key) || item.criterion.includes("אקדמאי"))
+        .slice(0, 3);
+      if (!relevant.length) return "";
+      return `<div class="criteria"><div>קריטריוני השכלה וניסיון לבדיקה</div>${relevant.map((item) => `<div><strong>${escapeHtml(item.type)}: ${escapeHtml(item.activity)}</strong><br>${escapeHtml(item.criterion)}</div>`).join("")}</div>`;
+    }
+
+    function renderAlternatives(items, supplier) {
+      const filtered = items.filter((item) => item.score > 0).slice(0, 3);
+      if (!filtered.length) return "";
+      return `<div class="alts"><h3>אפשרויות קרובות</h3>${filtered.map((item) => {
+        const rate = supplier === "small" ? item.rateSmallSoftwareHouse : item.rateSoftwareHouse;
+        const code = supplier === "small" ? item.codeSmallSoftwareHouse : item.codeSoftwareHouse;
+        return `<div class="alt"><div><strong>${escapeHtml(item.occupation)}</strong><small>${escapeHtml(item.domain)} · ${escapeHtml(item.seniority)} · קוד ${escapeHtml(code)}</small></div><b>${money(rate)}</b><span class="badge">חלופה</span></div>`;
+      }).join("")}</div>`;
+    }
+
+    function showNoResult() {
+      $("result").innerHTML = '<div class="notice">לא נמצאה התאמה. נסו לבחור תחום או תפקיד מהרשימה.</div>';
+    }
+
+    function resetForm() {
+      $("workerName").value = "";
+      $("years").value = "0";
+      $("education").value = "לא צוין";
+      $("description").value = "";
+      $("occupation").value = "";
+      $("result").innerHTML = '<div class="empty"><strong>כאן תופיע התוצאה</strong>מלאו את פרטי העובד ולחצו על חישוב תעריף.</div>';
+    }
+
+    function copySummary() {
+      navigator.clipboard?.writeText(window.currentSummary || "").then(() => alert("הסיכום הועתק"));
+    }
+
+    init();
+  </script>
+</body>
+</html>
